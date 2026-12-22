@@ -15,11 +15,11 @@ public class AggregatorService {
 
     public ProductDto getProductDto(int id) {
         var product = CompletableFuture.supplyAsync(()-> Client.getProduct(id), executor)
-                .orTimeout(250, TimeUnit.MILLISECONDS)
+                .orTimeout(1250, TimeUnit.MILLISECONDS)
                 .exceptionally(e -> "product-not-found");
         var rating = CompletableFuture.supplyAsync(()-> Client.getRating(id), executor)
                 .exceptionally(e -> -1)
-                .orTimeout(250, TimeUnit.MILLISECONDS)
+                .orTimeout(1250, TimeUnit.MILLISECONDS)
                 .exceptionally(e -> -2);
         return new ProductDto(id, product.join(), rating.join());
     }
