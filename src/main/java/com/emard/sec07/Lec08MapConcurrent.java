@@ -12,7 +12,7 @@ public class Lec08MapConcurrent {
 
     static void main() {
         var list = IntStream.rangeClosed(1, 50)
-                .boxed()
+                .boxed()//on ne peut pas faire gatherer sur primitive
                 //.gather(Gatherers.mapConcurrent(3, Lec08MapConcurrent::getProductName))
                 .gather(Gatherers.mapConcurrent(50, Lec08MapConcurrent::getProductName))
                 .toList();
