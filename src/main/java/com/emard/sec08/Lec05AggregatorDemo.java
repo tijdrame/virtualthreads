@@ -12,7 +12,7 @@ public class Lec05AggregatorDemo {
     void main() throws Exception {
         var executor = Executors.newThreadPerTaskExecutor(Thread.ofVirtual().name("vins", 1).factory());
         var aggregator = new AggregatorService(executor);
-        log.info("product = {}", aggregator.getProductDto(52));
+        log.info("product = {}", aggregator.getProductDto(51));
     }
 
 }
