@@ -14,7 +14,10 @@ public class Lec04AggragatorDemo {
     private static final Logger log = LoggerFactory.getLogger(Lec04AggragatorDemo.class);
 
     public static void main(String[] args) throws Exception {
-        var executor = Executors.newVirtualThreadPerTaskExecutor();//c des threads daemon mais il le programme ne s'arrete pas à cause du f.get()
+        //var executor = Executors.newVirtualThreadPerTaskExecutor();//c des threads daemon mais il le programme ne s'arrete pas à cause du f.get()
+        var executor = Executors.newThreadPerTaskExecutor(Thread.ofVirtual().name("vins", 1).factory());
+        //pour donner le factory car newVirtualThreadPerTaskExecutor ne prend pas de param mais appel
+        //derriere newThreadPerTaskExecutor qui elle prend un fatory
         var aggregator = new AggregatorService(executor);
 
         List<Future<ProductDto>> futures = IntStream.rangeClosed(1,50)
