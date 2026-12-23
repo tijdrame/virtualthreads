@@ -8,7 +8,7 @@ public class Lec04ScopedValue {
     public static final ScopedValue<String> SESSION_TOKEN = ScopedValue.newInstance();
     void main (){
         ScopedValue.where(SESSION_TOKEN, "session-1")
-                        .run(()-> checBinding());
+                        .run(Lec04ScopedValue::checBinding);
         //checBinding();
     }
     public static void checBinding(){
