@@ -1,0 +1,39 @@
+package com.emard.sec09.controller;
+
+import com.emard.sec09.security.SecurityContext;
+import com.emard.sec09.security.UserRole;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.function.Supplier;
+//@RestController
+public class DocumentController {
+    private static final Logger log = LoggerFactory.getLogger(DocumentController.class);
+    private final Supplier<SecurityContext> securityContextSupplier;
+
+    public DocumentController(Supplier<SecurityContext> securityContextSupplier) {
+        this.securityContextSupplier = securityContextSupplier;
+    }
+    //HasRole(VIEWER)
+    public void read(){
+        this.validateUserRole(UserRole.VIEWER);
+        log.info("Reading...");
+    }
+    //HasRole(EDITOR)
+    public void edit(){
+        this.validateUserRole(UserRole.EDITOR);
+        log.info("Editing...");
+    }
+    //HasRole(ADMIN)
+    public void delete(){
+        this.validateUserRole(UserRole.ADMIN);
+        log.info("Deleting...");
+    }
+    private void validateUserRole(UserRole requiredRole){
+        var securityContext = this.securityContextSupplier.get();
+        if(!securityContext.hasPermission(requiredRole)){
+            log.error("user {} does not have {} permission", securityContext.userId(), requiredRole);
+            throw new SecurityException(String.format("Unauthorized access. Required role: %s", requiredRole));
+        }
+    }
+}
