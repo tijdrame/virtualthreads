@@ -19,7 +19,15 @@ public class AuthenticationService {
         }
         var securityContext = new SecurityContext(userId, USER_ROLES.getOrDefault(userId, UserRole.ANONYMOUS));
         ScopedValue.where(SecurityContextHolder.getScopedValue(), securityContext)
-                        .run(runnable);
+                .run(runnable);
 
+    }
+
+    public static void runAsAdmin(Runnable runnable) {
+        var securityContext = SecurityContextHolder.getScopedValue()
+                .orElseThrow(() -> new SecurityException("User must log in"));
+        var elevatorContext = new SecurityContext(securityContext.userId(), UserRole.ADMIN);
+        ScopedValue.where(SecurityContextHolder.getScopedValue(), elevatorContext)
+                .run(runnable);
     }
 }
